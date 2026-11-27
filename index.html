@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siranush Sargsyan Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a DevOps engineer's portfolio, precise and calm, shown to hiring teams
+   IDEA a Swiss railway timetable / line map: the platform is a network of lines and stations
+   PICTURE a line map of the project: request line (red), delivery line (black), observability line (grey) across VPC zones
+   COLOUR white, black, signal red #e4002b, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for display + Archivo for text, JetBrains Mono only for commands
+   LAYOUT title across the top with links at right, full-width line map beneath, figures row; phone stacks, map scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--red:light-dark(#e4002b,#ff3355);--grey:light-dark(#8a8a8a,#8f8f8f);--soft:light-dark(#f3f3f3,#191919);--line:light-dark(#d9d9d9,#2c2c2c);--zone1:light-dark(#fafafa,#121212);--zone2:light-dark(#fde8ec,#2a1217);--zone3:light-dark(#f1f1f1,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .brand{font-weight:800;font-stretch:112%;text-decoration:none;white-space:nowrap}
+nav .scroll{display:flex;gap:18px;margin-left:auto;white-space:nowrap}
+nav .scroll a{flex:none;text-decoration:none;font-size:15px;padding:10px 0}
+nav .scroll a:hover{color:var(--red)}
+.scroll,pre{overflow-x:auto}
+h1,h2,h3{font-stretch:112%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.2vw,64px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;margin-bottom:18px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.hero{border-top:10px solid var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.lede{font-size:19px;margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px;border:2px solid var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.mapbox{border-top:3px solid var(--ink);border-bottom:1px solid var(--line)}
+.mapscroll{overflow-x:auto}
+.fig{position:relative;min-height:430px;min-width:880px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Archivo,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;padding:12px 0}
+.legend i{display:inline-block;width:28px;height:6px;vertical-align:middle;margin-right:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-bottom:3px solid var(--ink)}
+.figs div{padding:18px 16px 16px 0;border-right:1px solid var(--line)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(34px,4vw,52px);font-weight:800;font-stretch:112%;line-height:1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--grey)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.cols div{border-top:3px solid var(--ink);padding-top:12px}
+.cols div:first-child{border-color:var(--red)}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:4px}
+.alt{background:var(--soft)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:700;border-bottom:3px solid var(--ink);padding:10px 12px 10px 0}
+td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}
+td:first-child{font-weight:800;font-stretch:112%;white-space:nowrap;font-size:17px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0 28px;position:relative}
+.stage{padding:52px 14px 0 0;position:relative}
+.stage::before{content:"";position:absolute;top:18px;left:0;right:0;height:6px;background:var(--ink)}
+.stage::after{content:"";position:absolute;top:9px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.stage:last-child::before{background:var(--red)}
+.stage:last-child::after{border-color:var(--red)}
+.stage h3{font-size:22px}
+.stage p{font-size:15px}
+.cmd{display:flex;align-items:stretch;border:2px solid var(--ink);background:var(--bg)}
+.cmd pre{margin:0;padding:14px 16px;flex:1}
+.cmd button{font:700 14px Archivo,sans-serif;min-width:88px;min-height:44px;border:0;border-left:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.burn{margin:14px 0 6px}
+.burn div{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.burn i{display:block;height:14px;background:var(--grey)}
+.burn .hot i{background:var(--red)}
+.burn em{font-style:normal;font-weight:700;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.rules div{padding:16px 18px 18px 0;border-bottom:1px solid var(--line)}
+.rules b{display:block;font-size:17px;margin-bottom:4px}
+.rules span{font-size:15px}
+.qa{border-top:3px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:700;font-size:18px;min-height:44px}
+.qa summary::after{content:"+";font-weight:800;font-size:24px;line-height:1;color:var(--red)}
+.qa details[open] summary::after{content:"–"}
+.qa .a{padding:0 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;font-size:15.5px}
+.qa .a b{display:block;font-size:14px;color:var(--grey);font-weight:700;margin-bottom:2px}
+.weeks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:3px solid var(--ink)}
+.weeks div{padding:18px 24px 18px 0}
+.weeks div+div{border-left:1px solid var(--line);padding-left:24px}
+.weeks b{font-size:clamp(30px,3.4vw,44px);font-weight:800;font-stretch:112%;color:var(--red);display:block;line-height:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1.5px solid var(--ink);padding:6px 12px;font-size:15px;white-space:nowrap}
+.tags .k{background:var(--ink);color:var(--bg)}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{color:var(--bg)}
+footer .btn{background:var(--ink);color:var(--bg);border-color:var(--bg)}
+footer .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.small{font-size:14px;color:var(--grey)}
+footer .small{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:repeat(5,minmax(0,1fr))}.stage p{display:none}}
+@media(max-width:760px){nav .scroll{display:none}.top,.head,.two,.weeks,.qa .a{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.weeks div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--grey);font-weight:700}.stack td:first-child::before{display:none}.cols,.rules{grid-template-columns:minmax(0,1fr)}.stages{grid-template-columns:minmax(0,1fr)}.stage{padding:0 0 14px 44px}.stage p{display:block}.stage::before{top:0;bottom:0;left:9px;right:auto;width:6px;height:auto}.stage::after{top:2px;left:0}.figs div{border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tok{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top">Siranush Sargsyan</a>
+  <div class="scroll">
+    <a href="#project">Project</a><a href="#repos">Repos</a><a href="#pipeline">Pipeline</a><a href="#operations">Operations</a><a href="#security">Security</a><a href="#decisions">Decisions</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Siranush Sargsyan, DevOps engineer</h1>
+      <p class="lede">I build platforms that run, tell you when they don’t, and ship with the docs someone else needs to fix them. Below is my final project: an AWS + kubeadm platform built with Terraform and Ansible, delivered by GitLab CI, and operated with SLOs, burn-rate alerts and runbooks.</p>
+    </div>
+    <div class="links">
+      <a class="btn red" href="https://gitlab.com/siranushsargsyan769" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.6 9.6 23.5 9.3 20.3.9a.8.8 0 0 0-1.6.1l-2.2 6.7H7.5L5.3 1a.8.8 0 0 0-1.6-.1L.5 9.3l-.1.3a5.9 5.9 0 0 0 2 6.8l7.7 5.8 2 1.5 2-1.5 7.6-5.8a5.9 5.9 0 0 0 1.9-6.8Z"/></svg>GitLab</a>
+      <a class="btn" href="https://github.com/Sir-c573" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    </div>
+  </div>
+
+  <div class="mapbox">
+    <div class="mapscroll"><div class="fig" id="map" role="img" aria-label="Line map of the platform: requests flow from users through Route 53 and the NLB into ingress-nginx, web-ssr, api and postgres, with backups to S3. Delivery flows from GitLab through the bastion and private runner to Helm and S3. Observability flows from Alloy and Prometheus to Alertmanager and PagerDuty."><svg id="mapsvg"></svg></div></div>
+    <div class="legend">
+      <span><i style="background:var(--red)"></i>Request path: one NLB is the only way in</span>
+      <span><i style="background:var(--ink)"></i>Delivery path: build, ship, roll back</span>
+      <span><i style="background:var(--grey)"></i>Observability path: metrics, logs, pages</span>
+    </div>
+  </div>
+
+  <div class="figs">
+    <div><b>5</b><span>GitLab repos, one pipeline each</span></div>
+    <div><b>3</b><span>kubeadm nodes: 1 control plane, 2 workers</span></div>
+    <div><b>2</b><span>availability zones, private subnets</span></div>
+    <div><b>2–6</b><span>API replicas under HPA</span></div>
+    <div><b>1</b><span>entry point: NLB → Ingress</span></div>
+    <div><b>28 d</b><span>SLO window for the API</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="project"><div class="wrap">
+  <div class="head">
+    <h2>Build, Ship &amp; Operate</h2>
+    <p>Final project of DevOps course 2.3, built individually in two weeks. The goal moved past “it is deployed” to “it runs, we know when it doesn’t, and we know what to do”. It ends in a 75-minute defence: a live demo, an incident drill where I am on call, and an interview.</p>
+  </div>
+  <div class="cols">
+    <div><h3>Platform</h3><ul><li>AWS VPC with public and private subnets, built by Terraform</li><li>kubeadm cluster bootstrapped by Ansible roles through the bastion</li><li>Ingress, TLS, storage and monitoring installed with pinned Helm charts</li></ul></div>
+    <div><h3>Applications</h3><ul><li><b>api</b>: HTTP API on Postgres, reads and writes</li><li><b>web-ssr</b>: server-rendered frontend calling the API</li><li><b>web-static</b>: SPA served from S3</li><li><b>postgres</b>: StatefulSet with nightly backups</li></ul></div>
+    <div><h3>Delivery</h3><ul><li>One GitLab pipeline per repo: lint, test, build, push, deploy</li><li>Images tagged by short SHA, never <code>:latest</code></li><li>Helm deploys that roll themselves back on failure</li></ul></div>
+    <div><h3>Operations</h3><ul><li>Metrics, logs and dashboards as code</li><li>SLOs and multi-window burn-rate alerts paging through PagerDuty</li><li>Runbooks, on-call doc, live drill and blameless postmortem</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="repos"><div class="wrap">
+  <div class="head">
+    <h2>Five repos, one GitLab group</h2>
+    <p>The group holds the shared <code>DOMAIN</code> variable and one private container registry. The domain is typed in exactly one place; Ingress hosts, certificates, the SSR app’s API URL, Grafana’s URL and every <code>runbook_url</code> are built from it.</p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Repo</th><th>What’s inside</th><th>Pipeline</th></tr></thead>
+    <tbody id="repoRows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="pipeline"><div class="wrap">
+  <div class="head">
+    <h2>A pipeline that stops on any failure</h2>
+    <p>Every app repo runs the same five stages. Test results are published as JUnit artifacts, deploys run only on <code>main</code> with a GitLab environment, and the job runs on a self-hosted runner in a private subnet that reaches the API server privately.</p>
+  </div>
+  <div class="stages" id="stages"></div>
+  <div class="two">
+    <div>
+      <h3>The deploy step</h3>
+      <p>A failed rollout rolls itself back, so a bad image never stays live. The deploy job uses a dedicated ServiceAccount with a namespace-scoped Role, never <code>admin.conf</code>.</p>
+      <div class="cmd"><pre id="helmCmd">helm upgrade --install api ./chart \
+  --namespace apps \
+  --rollback-on-failure --wait \
+  --set image.tag=$CI_COMMIT_SHORT_SHA</pre><button type="button" id="copyBtn">Copy</button></div>
+      <p class="small" style="margin-top:8px">Helm v4 flag; on Helm 3 the same behaviour is <code>--atomic</code>.</p>
+    </div>
+    <div>
+      <h3>What each chart templates</h3>
+      <p>API and SSR each own a chart in <code>chart/</code> with replicas, image tag, resources, probes, HPA, PDB and ServiceMonitor as values. Third-party charts (ingress-nginx, cert-manager, metrics-server, kube-prometheus-stack, Loki, Alloy) are pinned to exact versions with values in git.</p>
+      <div class="tags"><span>readiness + liveness probes</span><span>requests / limits</span><span>non-root, multi-stage images</span><span>imagePullSecret</span><span>init container: wait + migrate</span><span>ConfigMap + Secret as env</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="operations"><div class="wrap">
+  <div class="head">
+    <h2>Knowing when it doesn’t run</h2>
+    <p>The API’s availability SLI is the share of non-5xx responses over a 28-day window, computed by a Prometheus recording rule. The error budget is written down in minutes and in requests, with a policy for what happens when it is spent.</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Multi-window burn-rate alerting</h3>
+      <p>Fast burn means the budget will be gone within days, so it pages. Slow burn is a trend worth fixing during working hours, so it goes to chat.</p>
+      <div class="burn">
+        <div class="hot"><span>Fast burn</span><i style="width:100%"></i><em>Critical → PagerDuty push</em></div>
+        <div><span>Slow burn</span><i style="width:38%"></i><em>Warning → chat</em></div>
+        <div class="hot"><span>Crash-looping pod</span><i style="width:70%"></i><em>Alert</em></div>
+        <div class="hot"><span>Node not ready</span><i style="width:70%"></i><em>Alert</em></div>
+        <div class="hot"><span>Backup missing 26 h</span><i style="width:70%"></i><em>Alert</em></div>
+      </div>
+      <p class="small">Bar length shows urgency, not measured values. Alertmanager groups alerts, has one inhibition rule, and resolves PagerDuty incidents on its own with <code>send_resolved: true</code>.</p>
+    </div>
+    <div>
+      <h3>Signals, as code</h3>
+      <ul>
+        <li><b>Metrics</b>: <code>/metrics</code> on API and SSR with request count, errors and a latency histogram, labelled by route and status, scraped via ServiceMonitor.</li>
+        <li><b>Logs</b>: JSON to stdout with <code>level</code>, <code>msg</code>, <code>route</code>, <code>status</code>, <code>duration_ms</code>, <code>request_id</code>; shipped to Loki by Alloy. SSR passes <code>request_id</code> to the API so one request is traceable end to end.</li>
+        <li><b>Dashboards</b> from JSON in git: service overview (RED), SLO and error budget, cluster and nodes (USE), logs next to the error-rate panel.</li>
+        <li><b>Every alert</b> carries <code>summary</code>, <code>description</code> and <code>runbook_url</code>; rules pass <code>promtool</code> in CI.</li>
+        <li><b>On call</b>: a runbook per paging alert, <code>oncall.md</code> with SEV1–SEV3, escalation policy, how to ack in the app and silence in Alertmanager, and a status-update template. Drill incidents get a blameless postmortem within 48 hours.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="security"><div class="wrap">
+  <div class="head">
+    <h2>Security rules that fail the build if broken</h2>
+    <p>These were hard rules of the project: breaking any one fails it. Each maps to a concrete control in the platform.</p>
+  </div>
+  <div class="rules" id="rules"></div>
+</div></section>
+
+<section class="band alt" id="decisions"><div class="wrap">
+  <div class="head">
+    <h2>Why it is built this way</h2>
+    <p>Every choice has to be explained in the defence. These are the decisions I can walk through, with the options I weighed and what I gave up. The project keeps at least four of them as ADRs in <code>infra/docs/decisions/</code>.</p>
+  </div>
+  <div class="qa" id="qa"></div>
+</div></section>
+
+<section class="band" id="timeline"><div class="wrap">
+  <h2>Two weeks, two milestones</h2>
+  <div class="weeks">
+    <div><b>Week 1</b><h3 style="margin-top:10px">Build &amp; ship</h3><p>Subdomain delegated and resolving. Terraform builds network, bastion and 3 nodes with remote state. Ansible bootstraps the cluster until <code>kubectl get nodes</code> shows 3 Ready. Ingress, cert-manager, metrics-server and a StorageClass from <code>platform</code>. Postgres as a StatefulSet. All three hosts on TLS, deployed by pipelines.</p></div>
+    <div><b>Week 2</b><h3 style="margin-top:10px">Harden &amp; observe</h3><p>HPA scales under load; a worker drain causes no failed requests. Backups to S3 and a restore. Rollback shown. Dashboards from git, logs searchable in Loki, critical alerts on my phone via PagerDuty. Production certificate backed up. Docs finished, and a full destroy and rebuild proven.</p></div>
+  </div>
+  <h3 style="margin:32px 0 12px">Toolbox</h3>
+  <div class="tags" id="tools"></div>
+</div></section>
+
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const repos=[
+  ['infra','Terraform: VPC, subnets, NAT, bastion, Launch Template, 3 nodes, NLB, S3, IAM, CI runner. Ansible roles: common, containerd, control plane, worker, CNI. Main README with Mermaid diagram, bootstrap and teardown.','fmt · validate · tflint · plan on MR, ansible-lint, manual apply on main'],
+  ['platform','Pinned Helm charts and values: ingress-nginx, cert-manager, metrics-server, storage, kube-prometheus-stack, Loki, Alloy. Namespaces, RBAC, alert and SLO rules, dashboards, runbooks, oncall.md, postmortems.','helm lint · helm template · promtool check rules on MR, manual install on main'],
+  ['app-api','Stateless API on Postgres with /healthz, /readyz, /metrics and JSON logs. Multi-stage, non-root image, Helm chart in chart/, docker-compose for local dev.','lint · test · build · push · deploy'],
+  ['app-web-ssr','Server-rendered frontend that calls the API server-side and exposes /metrics. Multi-stage, non-root image with its own chart.','lint · test · build · push · deploy'],
+  ['app-web-static','Single-page app: static files only, so no Dockerfile and no Deployment. Its IAM principal can write to its own bucket only.','lint · test · build · aws s3 sync']
+];
+document.getElementById('repoRows').innerHTML=repos.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+const stages=[['Lint','Code style, Dockerfile and chart checks before anything is built.'],['Test','At least 3 meaningful unit tests per app; a failing test fails the pipeline.'],['Build','Multi-stage Docker build into a small, non-root image.'],['Push','To the group’s private registry, tagged with the short commit SHA.'],['Deploy','Helm upgrade on main only, waits for health and rolls back on failure.']];
+document.getElementById('stages').innerHTML=stages.map(s=>`<div class="stage"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+
+const rules=[['No secrets in git','No AWS keys, kubeconfigs, private or TLS keys, tokens, passwords or .tfstate. Masked, protected CI variables only.'],['Scoped deploy identity','The deploy job uses a dedicated ServiceAccount bound to a namespace-scoped Role.'],['Least-privilege IAM','The static pipeline can write to its own bucket only. No wildcard policies.'],['Private by default','Nodes, database and runner have no public IPs. SSH only through the bastion, from my IP.'],['No default logins','Grafana is never exposed with default credentials.'],['Paging key protected','The PagerDuty integration key lives in a Kubernetes Secret or masked CI variable, never in git.']];
+document.getElementById('rules').innerHTML=rules.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+
+const qa=[
+  ['Why does the SPA have no Deployment?','It is static files with no server-side logic, so S3 website hosting serves it without pods, images or scaling. The cluster reaches it through an ExternalName Service so one Ingress still fronts all three hosts.','No container to patch or scale; the trade-off is that S3 website hosting is HTTP only behind the Ingress, and CloudFront + OAC would be the next step.'],
+  ['Why is Postgres a StatefulSet and not a Deployment?','A database needs a stable identity and its own volume that follows it across restarts. A StatefulSet gives a fixed pod name, ordered start-up and a PVC per replica, and the headless Service gives it stable DNS.','I run and back up the database myself instead of using RDS, so backups (nightly pg_dump CronJob to versioned S3) and restore drills are my job.'],
+  ['Why does the log agent run as a DaemonSet?','Container logs are written to each node’s disk. A DaemonSet puts exactly one Alloy pod on every node, including new ones, so every node’s logs are collected without touching the apps.','A sidecar per pod would cost more resources and couple logging to every app chart.'],
+  ['NLB or ALB in front of the cluster?','The NLB forwards TCP to the ingress NodePorts and lets ingress-nginx and cert-manager own TLS and host routing inside the cluster, which keeps one Ingress definition for all hosts.','I give up ALB features such as AWS-managed certificates, path rules and WAF at the load balancer.'],
+  ['Why is Route 53 kept out of Terraform?','The hosted zone’s nameservers are delegated once by the instructor. If terraform destroy removed the zone, new nameservers would break delegation. So the zone and the Alias records to the NLB are managed by hand and documented in the bootstrap steps.','A manual step in the rebuild, chosen deliberately and written down. The ADR also records the choice between a wildcard and three records.'],
+  ['How does a drain cause zero failed requests?','API and SSR run at least 2 replicas with readiness probes and PodDisruptionBudgets, so kubectl drain can only evict pods while enough healthy ones keep serving. The HPA scales the API between 2 and 6 on CPU via metrics-server.','Always paying for at least two replicas of each service.'],
+  ['How is the SLO target chosen?','From the SLI the users actually feel (non-5xx share), the error budget it leaves in minutes and requests, and what a single-region, self-managed cluster can realistically deliver, rather than a number that sounds good.','A stricter target would page more often than this platform can honestly support.']
+];
+document.getElementById('qa').innerHTML=qa.map((q,i)=>`<details${i===0?' open':''}><summary>${esc(q[0])}</summary><div class="a"><div><b>Reasoning</b>${esc(q[1])}</div><div><b>Trade-off</b>${esc(q[2])}</div></div></details>`).join('');
+
+const tools=[['AWS',1],['Terraform',1],['Ansible',1],['Kubernetes (kubeadm)',1],['Helm v4',1],['GitLab CI',1],['Docker',1],['Prometheus',1],['VPC · NAT · NLB',0],['S3 · IAM · Secrets Manager',0],['Route 53',0],['ingress-nginx',0],['cert-manager',0],['metrics-server',0],['kube-prometheus-stack',0],['Grafana',0],['Loki',0],['Alloy',0],['Alertmanager',0],['PagerDuty',0],['PostgreSQL',0],['promtool',0],['tflint',0],['ansible-lint',0]];
+document.getElementById('tools').innerHTML=tools.map(t=>`<span${t[1]?' class="k"':''}>${esc(t[0])}</span>`).join('');
+
+const btn=document.getElementById('copyBtn');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('helmCmd').textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select it'}setTimeout(()=>btn.textContent='Copy',1600)});
+
+/* Line map */
+const zones=[['Internet',0,2,'zone1'],['Public subnets',2,3,'zone3'],['Private subnets · kubeadm cluster',3,7,'zone2'],['Outside the VPC',7,8,'zone1']];
+const lines=[
+  {name:'Request',col:'var(--red)',st:[[0,'Users','HTTPS'],[1,'Route 53','your zone'],[2,'NLB',':30080 / :30443'],[3,'ingress-nginx','TLS, 3 hosts'],[4,'web-ssr','Deployment ×2'],[5,'api','HPA 2–6 · PDB'],[6,'postgres','StatefulSet + PVC'],[7,'S3 backups','nightly, versioned']]},
+  {name:'Delivery',col:'var(--ink)',st:[[0,'GitLab','repos · registry'],[2,'Bastion','Ansible via ProxyJump'],[3,'Runner','private subnet'],[4.5,'helm upgrade','auto-rollback'],[7,'S3 website','aws s3 sync']]},
+  {name:'Observe',col:'var(--grey)',st:[[3,'Alloy','DaemonSet'],[4,'Loki','log storage'],[5,'Prometheus','ServiceMonitors'],[6,'Alertmanager','route · group'],[7,'PagerDuty','push · + chat']]}
+];
+const s=document.getElementById('mapsvg'),box=document.getElementById('map');
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight,top=44,pad=W/16,cw=(W-pad*0)/8;
+  const X=c=>pad*0+cw*c+cw/2;
+  const g=(H-top-50-70)/2,rows=[top+50,top+50+g,top+50+2*g];
+  let o='';
+  zones.forEach(z=>{const x=cw*z[1],w=cw*(z[2]-z[1]);o+=`<rect x="${x}" y="0" width="${w}" height="${H}" fill="var(--${z[3]})"/><text x="${x+10}" y="24" font-size="14" font-weight="700" fill="var(--ink)">${esc(z[0])}</text>`;if(z[1]>0)o+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--line)" stroke-width="1"/>`});
+  o+=`<line x1="0" y1="${top-8}" x2="${W}" y2="${top-8}" stroke="var(--ink)" stroke-width="1"/>`;
+  /* connectors from delivery to apps */
+  const hx=X(4.5);
+  o+=`<path d="M${hx} ${rows[1]} L${hx} ${rows[0]+14}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>`;
+  o+=`<path d="M${X(5)} ${rows[2]} L${X(5)} ${rows[0]+62}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>`;
+  lines.forEach((L,i)=>{
+    const y=rows[i],a=L.st[0][0],b=L.st[L.st.length-1][0];
+    o+=`<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" stroke="${L.col}" stroke-width="${i===0?9:7}" stroke-linecap="round"/>`;
+    L.st.forEach(t=>{const x=X(t[0]);
+      o+=`<circle cx="${x}" cy="${y}" r="${i===0?11:9}" fill="var(--bg)" stroke="${L.col}" stroke-width="5"/>`;
+      o+=`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">${esc(t[1])}</text>`;
+      o+=`<text x="${x}" y="${y+52}" text-anchor="middle" font-size="13" fill="var(--grey)">${esc(t[2])}</text>`;
+    });
+  });
+  o+=`<circle class="tok" r="6" fill="var(--red)" stroke="var(--bg)" stroke-width="2"><animateMotion dur="6s" repeatCount="indefinite" path="M${X(0)} ${rows[0]} L${X(6)} ${rows[0]}"/></circle>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>
